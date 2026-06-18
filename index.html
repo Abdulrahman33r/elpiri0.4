@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>El-Piri | Tarih & Kültür Platformu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#0f0a1e;color:#e8d5a3;min-height:100vh}
+.wrap{max-width:680px;margin:0 auto;padding:1rem}
+.ep-header{background:linear-gradient(135deg,#1a0a2e 0%,#2d1b4e 60%,#3d2a5e 100%);border-radius:16px;padding:2rem 1.5rem 1.5rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.ep-header::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.ep-logo{font-size:28px;font-weight:600;color:#e8d5a3;letter-spacing:2px;font-family:'Lora',serif}
+.ep-logo span{color:#c9a84c}
+.ep-tagline{font-size:13px;color:#a98bd4;margin-top:4px;letter-spacing:1px}
+.ep-nav{display:flex;gap:8px;margin-top:1.25rem;flex-wrap:wrap}
+.ep-nav-btn{padding:7px 16px;border-radius:50px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);color:#d4bfea;font-size:13px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.ep-nav-btn.active,.ep-nav-btn:hover{background:rgba(201,168,76,0.2);border-color:#c9a84c;color:#e8d5a3}
+.ep-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.25rem}
+.ep-cat{border-radius:16px;padding:14px 12px;text-align:center;cursor:pointer;border:1.5px solid transparent;transition:all 0.2s;background:#1e1030}
+.ep-cat.aktif{border-color:#c9a84c;background:#2d1b4e}
+.ep-cat:hover{background:#2d1b4e}
+.ep-cat-icon{font-size:22px;margin-bottom:6px}
+.ep-cat-name{font-size:13px;font-weight:500;color:#e8d5a3}
+.ep-cat-desc{font-size:11px;color:#a98bd4;margin-top:3px}
+.ep-section{display:none}
+.ep-section.show{display:block}
+.ep-card{background:#1a1030;border:0.5px solid #3d2a5e;border-radius:16px;padding:1rem 1.25rem;margin-bottom:10px}
+.ep-card:hover{border-color:#c9a84c55}
+.ep-card-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ep-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
+.ep-card-meta{flex:1}
+.ep-card-user{font-size:13px;font-weight:500;color:#e8d5a3}
+.ep-card-time{font-size:11px;color:#a98bd4}
+.ep-card-cat-badge{font-size:11px;padding:2px 10px;border-radius:50px;font-weight:500}
+.ep-card-title{font-size:15px;font-weight:500;color:#e8d5a3;margin-bottom:6px}
+.ep-card-body{font-size:13px;color:#a98bd4;line-height:1.6;margin-bottom:12px}
+.ep-card-img{width:100%;height:140px;border-radius:8px;margin-bottom:12px;background:#2d1b4e;display:flex;align-items:center;justify-content:center;color:#5a4080;font-size:40px}
+.ep-card-actions{display:flex;gap:16px;padding-top:10px;border-top:0.5px solid #3d2a5e}
+.ep-action{display:flex;align-items:center;gap:5px;font-size:13px;color:#a98bd4;cursor:pointer;transition:color 0.2s;background:none;border:none;font-family:inherit}
+.ep-action:hover{color:#c9a84c}
+.ep-action.liked{color:#c9a84c}
+.ep-section-title{font-size:15px;font-weight:500;color:#e8d5a3;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.ep-divider{height:0.5px;background:#3d2a5e;margin:1rem 0}
+.ep-book-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.ep-book{background:#1a1030;border:0.5px solid #3d2a5e;border-radius:16px;padding:12px;display:flex;gap:10px;cursor:pointer;transition:border-color 0.2s}
+.ep-book:hover{border-color:#c9a84c}
+.ep-book-cover{width:44px;height:62px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ep-book-title{font-size:13px;font-weight:500;color:#e8d5a3;margin-bottom:3px}
+.ep-book-author{font-size:11px;color:#a98bd4}
+.ep-book-stars{font-size:11px;color:#c9a84c;margin-top:4px}
+.ep-chat-msg{display:flex;gap:10px;margin-bottom:14px}
+.ep-chat-msg.mine{flex-direction:row-reverse}
+.ep-chat-bubble{max-width:75%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.5}
+.ep-chat-bubble.other{background:#2d1b4e;color:#e8d5a3;border-bottom-left-radius:3px}
+.ep-chat-bubble.mine{background:#c9a84c22;color:#e8d5a3;border:1px solid #c9a84c44;border-bottom-right-radius:3px}
+.ep-chat-time{font-size:10px;color:#5a4080;margin-top:4px}
+.ep-input-row{display:flex;gap:8px;margin-top:1rem}
+.ep-input{flex:1;padding:9px 14px;border-radius:50px;border:0.5px solid #3d2a5e;background:#0f0a1e;font-size:13px;color:#e8d5a3;outline:none;font-family:inherit}
+.ep-input:focus{border-color:#c9a84c}
+.ep-send-btn{padding:9px 18px;border-radius:50px;border:none;background:#2d1b4e;color:#e8d5a3;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:5px;font-family:inherit}
+.ep-send-btn:hover{background:#3d2a5e}
+.ep-story-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:1rem;scrollbar-width:none}
+.ep-story{flex-shrink:0;width:64px;text-align:center;cursor:pointer}
+.ep-story-ring{width:56px;height:56px;border-radius:50%;border:2px solid #c9a84c;display:flex;align-items:center;justify-content:center;font-size:22px;background:#1a1030;margin:0 auto 4px}
+.ep-story-name{font-size:10px;color:#a98bd4}
+.ep-filter-row{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.ep-filter{padding:5px 13px;border-radius:50px;border:0.5px solid #3d2a5e;font-size:12px;color:#a98bd4;cursor:pointer;background:transparent;transition:all 0.2s;font-family:inherit}
+.ep-filter.active{background:#2d1b4e;color:#e8d5a3;border-color:#c9a84c}
+.ep-filter:hover{border-color:#c9a84c;color:#e8d5a3}
+.ep-new-post{background:#1a1030;border-radius:16px;padding:12px;margin-bottom:1rem;display:flex;gap:10px;align-items:center;border:0.5px solid #3d2a5e}
+.ep-new-post-input{flex:1;background:#0f0a1e;border:0.5px solid #3d2a5e;border-radius:50px;padding:9px 16px;font-size:13px;color:#5a4080;cursor:pointer}
+.ep-new-post-btn{padding:9px 16px;border-radius:50px;background:#c9a84c;color:#1a0a2e;font-size:13px;font-weight:600;border:none;cursor:pointer;white-space:nowrap;font-family:inherit}
+.ep-new-post-btn:hover{background:#e8d5a3}
+.poll-option{padding:9px 14px;border-radius:8px;border:0.5px solid #3d2a5e;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:all 0.2s;color:#e8d5a3;background:transparent;width:100%;font-family:inherit;margin-bottom:8px}
+.poll-option:hover{background:#2d1b4e;border-color:#c9a84c}
+.poll-option.voted{background:#2d1b4e22;border-color:#534AB7}
+.club-btn{padding:5px 14px;border-radius:50px;border:0.5px solid #c9a84c;background:transparent;color:#c9a84c;font-size:12px;cursor:pointer;font-family:inherit}
+.club-btn:hover{background:#c9a84c22}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="ep-header">
+  <div class="ep-logo">⊙ <span>el-piri</span></div>
+  <div class="ep-tagline">Tarihin izinde, kültürün sesinde</div>
+  <div class="ep-nav">
+    <button class="ep-nav-btn active" onclick="showSection('okuma')" id="btn-okuma"><i class="ti ti-book"></i> Okuma</button>
+    <button class="ep-nav-btn" onclick="showSection('etkilesim')" id="btn-etkilesim"><i class="ti ti-flame"></i> Etkileşim</button>
+    <button class="ep-nav-btn" onclick="showSection('sohbet')" id="btn-sohbet"><i class="ti ti-messages"></i> Sohbetler</button>
+    <button class="ep-nav-btn" onclick="showSection('kitap')" id="btn-kitap"><i class="ti ti-books"></i> Kitap Önerileri</button>
+  </div>
+</div>
+
+<div class="ep-cats">
+  <div class="ep-cat aktif" onclick="filterCat(this)">
+    <div class="ep-cat-icon">🏛️</div>
+    <div class="ep-cat-name">Tarih</div>
+    <div class="ep-cat-desc">Olaylar & dönemler</div>
+  </div>
+  <div class="ep-cat" onclick="filterCat(this)">
+    <div class="ep-cat-icon">🎭</div>
+    <div class="ep-cat-name">Kültür</div>
+    <div class="ep-cat-desc">Gelenek & sanat</div>
+  </div>
+  <div class="ep-cat" onclick="filterCat(this)">
+    <div class="ep-cat-icon">🌿</div>
+    <div class="ep-cat-name">Yaşam</div>
+    <div class="ep-cat-desc">Günlük & toplum</div>
+  </div>
+</div>
+
+<!-- OKUMA -->
+<div id="sec-okuma" class="ep-section show">
+  <div class="ep-story-row">
+    <div class="ep-story"><div class="ep-story-ring">🧭</div><div class="ep-story-name">Keşifler</div></div>
+    <div class="ep-story"><div class="ep-story-ring">⚔️</div><div class="ep-story-name">Savaşlar</div></div>
+    <div class="ep-story"><div class="ep-story-ring">🕌</div><div class="ep-story-name">Osmanlı</div></div>
+    <div class="ep-story"><div class="ep-story-ring">🏺</div><div class="ep-story-name">Antik</div></div>
+    <div class="ep-story"><div class="ep-story-ring">📜</div><div class="ep-story-name">Belgeler</div></div>
+    <div class="ep-story"><div class="ep-story-ring">🎨</div><div class="ep-story-name">Sanat</div></div>
+  </div>
+  <div class="ep-filter-row">
+    <button class="ep-filter active" onclick="setFilter(this)">Tümü</button>
+    <button class="ep-filter" onclick="setFilter(this)">Tarih</button>
+    <button class="ep-filter" onclick="setFilter(this)">Kültür</button>
+    <button class="ep-filter" onclick="setFilter(this)">Yaşam</button>
+    <button class="ep-filter" onclick="setFilter(this)">Arkeoloji</button>
+  </div>
+  <div class="ep-card">
+    <div class="ep-card-header">
+      <div class="ep-avatar" style="background:#2d1b4e;color:#a98bd4">İK</div>
+      <div class="ep-card-meta">
+        <div class="ep-card-user">İbrahim Karaçay</div>
+        <div class="ep-card-time">2 saat önce · Tarih</div>
+      </div>
+      <span class="ep-card-cat-badge" style="background:#2d1b4e;color:#a98bd4">🏛️ Tarih</span>
+    </div>
+    <div class="ep-card-title">Piri Reis Haritası'nın Sırrı</div>
+    <div class="ep-card-img">🗺️</div>
+    <div class="ep-card-body">1513 yılında çizilen bu harita, Amerika kıtasını Avrupa'nın resmi keşfinden önce gösteriyor. Piri Reis'in kullandığı kaynaklar hâlâ tartışma konusu...</div>
+    <div class="ep-card-actions">
+      <button class="ep-action liked" onclick="toggleLike(this)"><i class="ti ti-heart"></i> 284</button>
+      <button class="ep-action"><i class="ti ti-message-circle"></i> 47</button>
+      <button class="ep-action"><i class="ti ti-share"></i> Paylaş</button>
+      <button class="ep-action"><i class="ti ti-bookmark"></i> Kaydet</button>
+    </div>
+  </div>
+  <div class="ep-card">
+    <div class="ep-card-header">
+      <div class="ep-avatar" style="background:#0F6E5633;color:#5DCAA5">AY</div>
+      <div class="ep-card-meta">
+        <div class="ep-card-user">Ayşe Yılmaz</div>
+        <div class="ep-card-time">5 saat önce · Kültür</div>
+      </div>
+      <span class="ep-card-cat-badge" style="background:#c9a84c22;color:#c9a84c">🎭 Kültür</span>
+    </div>
+    <div class="ep-card-title">Anadolu'da Halı Dokuma Geleneği</div>
+    <div class="ep-card-body">Binlerce yıllık bir sanat... Her motifin bir anlamı var. Anadolu kadınının dünyaya bıraktığı en büyük miras belki de bu düğümler arasında saklı.</div>
+    <div class="ep-card-actions">
+      <button class="ep-action" onclick="toggleLike(this)"><i class="ti ti-heart"></i> 156</button>
+      <button class="ep-action"><i class="ti ti-message-circle"></i> 23</button>
+      <button class="ep-action"><i class="ti ti-share"></i> Paylaş</button>
+      <button class="ep-action"><i class="ti ti-bookmark"></i> Kaydet</button>
+    </div>
+  </div>
+  <div class="ep-card">
+    <div class="ep-card-header">
+      <div class="ep-avatar" style="background:#854F0B33;color:#EF9F27">MK</div>
+      <div class="ep-card-meta">
+        <div class="ep-card-user">Mehmet Kaya</div>
+        <div class="ep-card-time">Dün · Yaşam</div>
+      </div>
+      <span class="ep-card-cat-badge" style="background:#3B6D1133;color:#97C459">🌿 Yaşam</span>
+    </div>
+    <div class="ep-card-title">Osmanlı'da Kahvehaneler: İlk Sosyal Medya</div>
+    <div class="ep-card-body">Haber paylaşımı, fikir tartışması, müzik... 16. yüzyılın kahvehaneleri bugünkü sosyal medyanın ta kendisiydi aslında.</div>
+    <div class="ep-card-actions">
+      <button class="ep-action" onclick="toggleLike(this)"><i class="ti ti-heart"></i> 412</button>
+      <button class="ep-action"><i class="ti ti-message-circle"></i> 91</button>
+      <button class="ep-action"><i class="ti ti-share"></i> Paylaş</button>
+      <button class="ep-action"><i class="ti ti-bookmark"></i> Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- ETKİLEŞİM -->
+<div id="sec-etkilesim" class="ep-section">
+  <div class="ep-new-post">
+    <div class="ep-avatar" style="background:#2d1b4e;color:#a98bd4;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0">Sen</div>
+    <div class="ep-new-post-input">Bugün ne keşfettin? Tarihi bir bilgi paylaş...</div>
+    <button class="ep-new-post-btn">Paylaş</button>
+  </div>
+  <div class="ep-section-title"><i class="ti ti-trending-up"></i> Trend Konular</div>
+  <div class="ep-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+      <span style="background:#c9a84c22;color:#c9a84c;padding:3px 12px;border-radius:50px;font-size:12px">🔥 Trend #1</span>
+      <span style="font-size:11px;color:#a98bd4">1.2K paylaşım</span>
+    </div>
+    <div class="ep-card-title">İstanbul'un Fethi'nin 573. Yılı</div>
+    <div class="ep-card-body">29 Mayıs anma etkinlikleri ve tarihi görsellerle dolu bu haftanın en çok konuşulan konusu...</div>
+    <div class="ep-card-actions">
+      <button class="ep-action" onclick="toggleLike(this)"><i class="ti ti-heart"></i> 3.4K</button>
+      <button class="ep-action"><i class="ti ti-message-circle"></i> 892</button>
+      <button class="ep-action"><i class="ti ti-share"></i> Katıl</button>
+    </div>
+  </div>
+  <div class="ep-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+      <span style="background:#EF9F2722;color:#EF9F27;padding:3px 12px;border-radius:50px;font-size:12px">📸 Yarışma</span>
+      <span style="font-size:11px;color:#a98bd4">456 katılımcı</span>
+    </div>
+    <div class="ep-card-title">"Yaşayan Tarih" Fotoğraf Yarışması</div>
+    <div class="ep-card-body">Çevrenizdeki tarihi yapıları, geleneksel el sanatlarını fotoğraflayın. En iyi 10 fotoğraf El-Piri'nin ana sayfasında sergilenecek.</div>
+    <div class="ep-card-actions">
+      <button class="ep-action" onclick="toggleLike(this)"><i class="ti ti-heart"></i> 789</button>
+      <button class="ep-action"><i class="ti ti-upload"></i> Fotoğraf Yükle</button>
+    </div>
+  </div>
+  <div class="ep-section-title" style="margin-top:1rem"><i class="ti ti-chart-bar"></i> Günün Sorusu</div>
+  <div class="ep-card">
+    <div class="ep-card-title" style="margin-bottom:12px">Hangi medeniyet sizi en çok etkiliyor?</div>
+    <button class="poll-option" onclick="voteOption(this)"><span>🏛️ Osmanlı İmparatorluğu</span><span style="font-size:12px;color:#a98bd4">38%</span></button>
+    <button class="poll-option" onclick="voteOption(this)"><span>🏺 Antik Mısır</span><span style="font-size:12px;color:#a98bd4">27%</span></button>
+    <button class="poll-option" onclick="voteOption(this)"><span>⚡ Antik Yunan</span><span style="font-size:12px;color:#a98bd4">22%</span></button>
+    <button class="poll-option" onclick="voteOption(this)"><span>🐉 Çin Hanedanlıkları</span><span style="font-size:12px;color:#a98bd4">13%</span></button>
+  </div>
+</div>
+
+<!-- SOHBET -->
+<div id="sec-sohbet" class="ep-section">
+  <div class="ep-filter-row">
+    <button class="ep-filter active" onclick="setFilter(this)">Aktif Sohbetler</button>
+    <button class="ep-filter" onclick="setFilter(this)">Tartışmalar</button>
+    <button class="ep-filter" onclick="setFilter(this)">Kulüpler</button>
+  </div>
+  <div class="ep-card" style="margin-bottom:10px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <div style="width:40px;height:40px;border-radius:50%;background:#1a0a2e;display:flex;align-items:center;justify-content:center;font-size:18px">🏺</div>
+      <div>
+        <div style="font-size:14px;font-weight:500;color:#e8d5a3">Antik Çağ Meraklıları</div>
+        <div style="font-size:11px;color:#a98bd4">342 üye · 12 çevrimiçi</div>
+      </div>
+      <button class="club-btn" style="margin-left:auto">Katıl</button>
+    </div>
+    <div class="ep-chat-msg">
+      <div style="width:32px;height:32px;border-radius:50%;background:#0F6E5633;color:#5DCAA5;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0">ZD</div>
+      <div>
+        <div class="ep-chat-bubble other">Troya savaşının gerçek sebebi Helen mi, yoksa ticaret yolları mı?</div>
+        <div class="ep-chat-time">Zeynep D. · 14:32</div>
+      </div>
+    </div>
+    <div class="ep-chat-msg mine">
+      <div style="width:32px;height:32px;border-radius:50%;background:#2d1b4e;color:#c9a84c;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0">Sen</div>
+      <div>
+        <div class="ep-chat-bubble mine">Boğaz kontrolü çok önemli bir faktördü bence...</div>
+        <div class="ep-chat-time" style="text-align:right">14:35</div>
+      </div>
+    </div>
+    <div class="ep-chat-msg">
+      <div style="width:32px;height:32px;border-radius:50%;background:#854F0B33;color:#EF9F27;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0">HB</div>
+      <div>
+        <div class="ep-chat-bubble other">Homeros destanı gerçeği yansıtıyor mu dersiniz?</div>
+        <div class="ep-chat-time">Hasan B. · 14:38</div>
+      </div>
+    </div>
+    <div class="ep-input-row">
+      <input class="ep-input" placeholder="Mesajınızı yazın..."/>
+      <button class="ep-send-btn"><i class="ti ti-send"></i> Gönder</button>
+    </div>
+  </div>
+  <div class="ep-card">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:40px;height:40px;border-radius:50%;background:#0F6E56;display:flex;align-items:center;justify-content:center;font-size:18px">🕌</div>
+      <div>
+        <div style="font-size:14px;font-weight:500;color:#e8d5a3">Osmanlı Tarihi Kulübü</div>
+        <div style="font-size:11px;color:#a98bd4">1.2K üye · 87 çevrimiçi</div>
+      </div>
+      <button class="club-btn" style="margin-left:auto">Katıl</button>
+    </div>
+  </div>
+</div>
+
+<!-- KİTAP -->
+<div id="sec-kitap" class="ep-section">
+  <div class="ep-section-title"><i class="ti ti-star"></i> Editörün Seçimi</div>
+  <div class="ep-book-grid">
+    <div class="ep-book">
+      <div class="ep-book-cover" style="background:#2d1b4e">📘</div>
+      <div>
+        <div class="ep-book-title">Osmanlı'nın Yükselişi</div>
+        <div class="ep-book-author">Prof. Dr. İlber Ortaylı</div>
+        <div class="ep-book-stars">★★★★★ 4.9</div>
+      </div>
+    </div>
+    <div class="ep-book">
+      <div class="ep-book-cover" style="background:#0F6E5633">📗</div>
+      <div>
+        <div class="ep-book-title">Medeniyetlerin Çatışması</div>
+        <div class="ep-book-author">Samuel Huntington</div>
+        <div class="ep-book-stars">★★★★☆ 4.5</div>
+      </div>
+    </div>
+    <div class="ep-book">
+      <div class="ep-book-cover" style="background:#854F0B33">📙</div>
+      <div>
+        <div class="ep-book-title">Sapiens</div>
+        <div class="ep-book-author">Yuval Noah Harari</div>
+        <div class="ep-book-stars">★★★★★ 4.8</div>
+      </div>
+    </div>
+    <div class="ep-book">
+      <div class="ep-book-cover" style="background:#993556aa">📕</div>
+      <div>
+        <div class="ep-book-title">Tarih Başlangıçlarda</div>
+        <div class="ep-book-author">Ekrem Buğra Ekinci</div>
+        <div class="ep-book-stars">★★★★☆ 4.3</div>
+      </div>
+    </div>
+  </div>
+  <div class="ep-divider"></div>
+  <div class="ep-section-title"><i class="ti ti-users"></i> Topluluk Önerileri</div>
+  <div class="ep-card">
+    <div class="ep-card-header">
+      <div class="ep-avatar" style="background:#2d1b4e;color:#a98bd4">FY</div>
+      <div class="ep-card-meta">
+        <div class="ep-card-user">Fatma Yıldız önerdi</div>
+        <div class="ep-card-time">3 gün önce</div>
+      </div>
+    </div>
+    <div class="ep-card-title">Türklerin Tarihi · Bahaeddin Ögel</div>
+    <div class="ep-card-body">Türk tarihini kökten anlamak istiyorsanız bu kitaptan başlayın. 8 ciltlik dev eser ama değer.</div>
+    <div class="ep-card-actions">
+      <button class="ep-action" onclick="toggleLike(this)"><i class="ti ti-heart"></i> 67</button>
+      <button class="ep-action"><i class="ti ti-bookmark"></i> Listeye Ekle</button>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function showSection(s){
+  document.querySelectorAll('.ep-section').forEach(function(el){el.classList.remove('show')});
+  document.getElementById('sec-'+s).classList.add('show');
+  document.querySelectorAll('.ep-nav-btn').forEach(function(b){b.classList.remove('active')});
+  document.getElementById('btn-'+s).classList.add('active');
+}
+function filterCat(el){
+  document.querySelectorAll('.ep-cat').forEach(function(c){c.classList.remove('aktif')});
+  el.classList.add('aktif');
+}
+function toggleLike(el){
+  el.classList.toggle('liked');
+}
+function voteOption(el){
+  document.querySelectorAll('.poll-option').forEach(function(o){o.classList.remove('voted')});
+  el.classList.add('voted');
+}
+function setFilter(el){
+  el.closest('.ep-filter-row').querySelectorAll('.ep-filter').forEach(function(f){f.classList.remove('active')});
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
